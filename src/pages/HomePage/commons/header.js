@@ -1,6 +1,10 @@
 import { StyleSheet, Text, View } from "react-native";
+import { useSelector } from "react-redux";
 
 function Header() {
+  const infoSelector = useSelector((state) => state.info);
+  console.log("infoSelector", infoSelector);
+
   const now = new Date();
   const month = now.getMonth();
   const day = now.getDate();
@@ -26,7 +30,9 @@ function Header() {
         Загальні бойові втрати російського окупанта
       </Text>
       <View style={styles.dateData}>
-        <Text style={styles.dayCounter}>1410 день війни</Text>
+        <Text style={styles.dayCounter}>
+          {infoSelector.current_day} день війни
+        </Text>
         <Text style={styles.date}>
           {day} {monthName[month]}
         </Text>

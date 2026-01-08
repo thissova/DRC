@@ -1,9 +1,20 @@
 import { LinearGradient } from "expo-linear-gradient";
+import { useEffect } from "react";
 import { ScrollView, StyleSheet } from "react-native";
+import { statistics, warInfo } from "../../api/index";
 import CalendarItem from "./commons/CalendarItem";
 import DateInfo from "./commons/DateInfo";
 
 function CalendarPage() {
+  useEffect(() => {
+    const getData = async () => {
+      await warInfo();
+      await statistics();
+    };
+
+    getData();
+  }, []);
+
   return (
     <ScrollView style={styles.container}>
       <LinearGradient

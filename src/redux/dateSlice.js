@@ -6,7 +6,7 @@ const dateSlice = createSlice({
   reducers: {
     changeDate: (state, action) => {
       const date = action.payload;
-      state = date;
+      return date;
     },
   },
 });

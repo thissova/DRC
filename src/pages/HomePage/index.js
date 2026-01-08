@@ -3,17 +3,26 @@ import { useEffect } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useDispatch } from "react-redux";
+import { statistics } from "../../api/statistics";
+import { warInfo } from "../../api/warInfo";
 import Footer from "../../commons/footer/footer";
+import { changeInfo } from "../../redux/infoSlice";
 import { addStats } from "../../redux/statsSlice";
 import Header from "./commons/header";
 import Stats from "./commons/stats";
 
 function HomePage() {
   const dispatch = useDispatch();
-
   useEffect(() => {
-    dispatch(addStats("a;lskjdf;lsj"));
-  });
+    const fetchData = async () => {
+      const resInfo = await warInfo();
+      const resStats = await statistics();
+      if (resInfo) dispatch(changeInfo(resInfo));
+      if (resStats) dispatch(addStats(resStats));
+    };
+    fetchData();
+  }, [dispatch]);
+
   const insets = useSafeAreaInsets();
 
   return (

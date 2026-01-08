@@ -2,68 +2,6 @@ import { ScrollView } from "react-native";
 import { useSelector } from "react-redux";
 import StatsItem from "./statsItem";
 
-const stats = {
-  message: "The data were fetched successfully.",
-  data: {
-    records: [
-      {
-        date: "2022-04-14",
-        day: 50,
-        resource:
-          "https://www.facebook.com/MinistryofDefence.UA/posts/295952562717203",
-        war_status: {
-          code: 1,
-          alias: "in_progress",
-        },
-        stats: {
-          personnel_units: 19900,
-          tanks: 753,
-          armoured_fighting_vehicles: 1968,
-          artillery_systems: 366,
-          mlrs: 122,
-          aa_warfare_systems: 64,
-          planes: 160,
-          helicopters: 144,
-          vehicles_fuel_tanks: 1437,
-          warships_cutters: 7,
-          cruise_missiles: 0,
-          uav_systems: 134,
-          special_military_equip: 25,
-          atgm_srbm_systems: 4,
-          submarines: 0,
-        },
-        increase: {
-          personnel_units: 100,
-          tanks: 14,
-          armoured_fighting_vehicles: 4,
-          artillery_systems: 8,
-          mlrs: 7,
-          aa_warfare_systems: 0,
-          planes: 2,
-          helicopters: 1,
-          vehicles_fuel_tanks: 8,
-          warships_cutters: 0,
-          cruise_missiles: 0,
-          uav_systems: 2,
-          special_military_equip: 0,
-          atgm_srbm_systems: 0,
-          submarines: 0,
-        },
-      },
-    ],
-    paging: {
-      next_url:
-        "https://russianwarship.rip/api/v2/statistics?offset=50&limit=1",
-      prev_url:
-        "https://russianwarship.rip/api/v2/statistics?offset=48&limit=1",
-      first_url:
-        "https://russianwarship.rip/api/v2/statistics?offset=0&limit=1",
-      last_url:
-        "https://russianwarship.rip/api/v2/statistics?offset=59&limit=1",
-    },
-  },
-};
-
 const terms = {
   message: "The data were fetched successfully.",
   data: {
@@ -132,82 +70,84 @@ const terms = {
 };
 
 export default function Stats() {
-  const test = useSelector((state) => state.stats);
+  const stats = useSelector((state) => state.stats);
+  console.log("stats", stats);
+
   return (
     <ScrollView>
       <StatsItem
-        stats={stats.data.records[0].stats.personnel_units}
-        increase={stats.data.records[0].increase.personnel_units}
+        stats={stats.stats.personnel_units}
+        increase={stats.increase.personnel_units}
         terms={terms.data.personnel_units}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.tanks}
-        increase={stats.data.records[0].increase.tanks}
+        stats={stats.stats.tanks}
+        increase={stats.increase.tanks}
         terms={terms.data.tanks}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.armoured_fighting_vehicles}
-        increase={stats.data.records[0].increase.armoured_fighting_vehicles}
+        stats={stats.stats.armoured_fighting_vehicles}
+        increase={stats.increase.armoured_fighting_vehicles}
         terms={terms.data.armoured_fighting_vehicles}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.artillery_systems}
-        increase={stats.data.records[0].increase.artillery_systems}
+        stats={stats.stats.artillery_systems}
+        increase={stats.increase.artillery_systems}
         terms={terms.data.artillery_systems}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.mlrs}
-        increase={stats.data.records[0].increase.mlrs}
+        stats={stats.stats.mlrs}
+        increase={stats.increase.mlrs}
         terms={terms.data.mlrs}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.aa_warfare_systems}
-        increase={stats.data.records[0].increase.aa_warfare_systems}
+        stats={stats.stats.aa_warfare_systems}
+        increase={stats.increase.aa_warfare_systems}
         terms={terms.data.aa_warfare_systems}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.planes}
-        increase={stats.data.records[0].increase.planes}
+        stats={stats.stats.planes}
+        increase={stats.increase.planes}
         terms={terms.data.planes}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.helicopters}
-        increase={stats.data.records[0].increase.helicopters}
+        stats={stats.stats.helicopters}
+        increase={stats.increase.helicopters}
         terms={terms.data.helicopters}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.vehicles_fuel_tanks}
-        increase={stats.data.records[0].increase.vehicles_fuel_tanks}
+        stats={stats.stats.vehicles_fuel_tanks}
+        increase={stats.increase.vehicles_fuel_tanks}
         terms={terms.data.tanks}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.warships_cutters}
-        increase={stats.data.records[0].increase.warships_cutters}
+        stats={stats.stats.warships_cutters}
+        increase={stats.increase.warships_cutters}
         terms={terms.data.warships_cutters}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.cruise_missiles}
-        increase={stats.data.records[0].increase.cruise_missiles}
+        stats={stats.stats.cruise_missiles}
+        increase={stats.increase.cruise_missiles}
         terms={terms.data.cruise_missiles}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.uav_systems}
-        increase={stats.data.records[0].increase.uav_systems}
+        stats={stats.stats.uav_systems}
+        increase={stats.increase.uav_systems}
         terms={terms.data.uav_systems}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.special_military_equip}
-        increase={stats.data.records[0].increase.special_military_equip}
+        stats={stats.stats.special_military_equip}
+        increase={stats.increase.special_military_equip}
         terms={terms.data.special_military_equip}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.atgm_srbm_systems}
-        increase={stats.data.records[0].increase.atgm_srbm_systems}
+        stats={stats.stats.atgm_srbm_systems}
+        increase={stats.increase.atgm_srbm_systems}
         terms={terms.data.atgm_srbm_systems}
       />
       <StatsItem
-        stats={stats.data.records[0].stats.submarines}
-        increase={stats.data.records[0].increase.submarines}
+        stats={stats.stats.submarines}
+        increase={stats.increase.submarines}
         terms={terms.data.submarines}
       />
     </ScrollView>

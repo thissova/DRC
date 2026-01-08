@@ -6,7 +6,7 @@ const statsSlice = createSlice({
   reducers: {
     addStats: (state, action) => {
       const stats = action.payload;
-      state = stats;
+      return stats;
     },
   },
 });

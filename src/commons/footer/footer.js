@@ -1,29 +1,21 @@
-import {
-  faArrowLeft,
-  faArrowRight,
-  faHome,
-} from "@fortawesome/free-solid-svg-icons";
+import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
-import { StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 function Footer() {
+  const openInst = () => {
+    Linking.openURL(
+      "https://www.instagram.com/sova_dev?igsh=NWFjNGlmcWVyYXBv&utm_source=qr"
+    );
+  };
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Бажаєш збільшити стату?</Text>
-      <View style={styles.donate}>
-        <FontAwesomeIcon icon={faArrowLeft} color={"black"} />
-        <View style={styles.donateItem}>
-          <FontAwesomeIcon icon={faHome} color={"black"} />
-          <Text style={styles.donateName}>Повернись живим</Text>
-        </View>
-        <FontAwesomeIcon icon={faArrowRight} color={"black"} />
-      </View>
-      <View style={styles.lang}></View>
-      <View style={styles.contacts}>
+      <Pressable style={styles.contacts} onPress={openInst}>
         <Text style={styles.name}>Ivan Savchenko</Text>
-        <FontAwesomeIcon icon={faHome} color={"black"} />
-      </View>
+        <FontAwesomeIcon icon={faInstagram} color={"black"} />
+      </Pressable>
     </SafeAreaView>
   );
 }
